@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHAN BẢO KHANG - Hệ Thống Key Tự Động</title>
+  <title>PHAN BẢO KHANG - Key Tự Động</title>
   <style>
     :root {
       --bg: #0b0e14; --card: #121722; --card-2: #171d2b;
@@ -167,7 +167,7 @@
         <div class="pack-grid">
           <div class="pack active" data-type="guest" onclick="selectType('guest', this)">
             <div class="pack-title">Key khách</div>
-            <div id="priceGuest" class="pack-price">650đ</div>
+            <div id="priceGuest" class="pack-price">800đ</div>
             <div class="pack-stock">Còn: <span id="stockGuest">0</span> key</div>
           </div>
           <div id="packCtv" class="pack" data-type="ctv" onclick="selectType('ctv', this)">
@@ -195,7 +195,7 @@
 
         <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
           <span style="color:var(--muted);">Thanh toán: <span id="typeLbl">Key khách</span> x <span id="qtyLbl">1</span></span>
-          <strong id="payTotal" style="color:#60a5fa; font-size:1.25rem;">650đ</strong>
+          <strong id="payTotal" style="color:#60a5fa; font-size:1.25rem;">800đ</strong>
         </div>
 
         <button id="btnBuy" class="btn btn-red" onclick="buyKeys()">⚡ Mua Key Ngay</button>
@@ -311,7 +311,7 @@
       <section id="admTabTiers" class="adm-panel" style="display:none;">
         <div style="font-weight:900;">🏅 Bảng Giá &amp; Phân Quyền</div>
         <div class="contact-note">
-          Key khách: <b>650đ</b> · Key CTV: <b>480đ</b> (chỉ tài khoản đã nâng CTV / Admin mới mua được) · Key 1 ngày: <b>10.000đ</b> · Thưởng Top 1 đua tuần: <b>2.000đ</b>.
+          Key khách: <b>800đ</b> · Key CTV: <b>480đ</b> (chỉ tài khoản đã nâng CTV / Admin mới mua được) · Key 1 ngày: <b>10.000đ</b> · Thưởng Top 1 đua tuần: <b>2.000đ</b>.
         </div>
       </section>
 
@@ -358,7 +358,7 @@
     let token = localStorage.getItem(STORAGE_TOKEN_KEY) || "";
     let adminAuth = JSON.parse(localStorage.getItem(STORAGE_ADMIN_KEY) || "null");
     let me = null, selectedType = "guest", qty = 1, lbResetAt = 0;
-    let prices = { guest: 650, ctv: 480, day1: 10000 };
+    let prices = { guest: 800, ctv: 480, day1: 10000 };
     let stocks = { guest: 0, ctv: 0, day1: 0 };
     let admUsers = [], admLogs = [], lastBoughtKeys = [], myHistoryKeys = [];
 
@@ -434,7 +434,7 @@
     function stepQty(d) { qty = Math.max(1, Math.min(500, qty + d)); renderQty(); }
 
     function renderQty() {
-      const unit = Number(prices[selectedType] || 650);
+      const unit = Number(prices[selectedType] || 800);
       const ctvAllowed = canBuyCtv();
       const packCtv = document.getElementById("packCtv");
       const lockTag = document.getElementById("ctvLockTag");
