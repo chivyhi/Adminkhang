@@ -3,221 +3,368 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHAN BẢO KHANG - Key Tự Động</title>
+  <title>PHAN BẢO KHANG - Hệ Thống Key Tự Động</title>
   <style>
     :root {
-      --bg: #0b0e14; --card: #121722; --card-2: #171d2b;
-      --line: rgba(148, 163, 184, 0.14); --text: #eef2f7; --muted: #8b95a7;
-      --red: #e84c4c; --red-2: #cf3b3b; --blue: #2563eb; --blue-active: #1b3668;
-      --green: #16a34a; --gold: #f59e0b; --cyan: #38bdf8;
+      --bg: #090e18;
+      --card: #10192b;
+      --card-2: #142036;
+      --line: rgba(59, 130, 246, 0.2);
+      --text: #eef4ff;
+      --muted: #8ea3c4;
+      --red: #ef233c;
+      --red-bright: #ff3b5c;
+      --red-deep: #7f1122;
+      --rose: #e5395b;
+      --rose-deep: #8f1830;
+      --amber: #e69214;
+      --amber-deep: #854d0e;
+      --blue: #2563eb;
+      --cyan: #3b9eff;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); min-height: 100vh; }
-    .header { position: sticky; top: 0; z-index: 30; background: #0d111a; border-bottom: 1px solid var(--line); padding: 13px 16px; }
-    .header-inner { max-width: 1060px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .header-title { font-size: 1.05rem; font-weight: 800; color: #f8fafc; }
-    .header-right { display: flex; align-items: center; gap: 8px; }
-    .avatar {
-      width: 34px; height: 34px; border-radius: 999px;
-      background: linear-gradient(135deg, #2563eb, #0f172a);
-      border: 1.5px solid rgba(56, 189, 248, 0.55);
-      box-shadow: 0 0 12px rgba(37, 99, 235, 0.35);
-      display: grid; place-items: center; font-weight: 900; font-size: 0.78rem; color: #e0f2fe;
-      flex-shrink: 0;
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); overflow-x: hidden;
+      background:
+        radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 85% 12%, rgba(239, 35, 60, 0.14), transparent 40%),
+        var(--bg);
     }
-    .avatar-lg { width: 46px; height: 46px; font-size: 0.95rem; }
-    .container { max-width: 1060px; margin: 0 auto; padding: 14px 14px 44px; display: grid; gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+
+    .header {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(11, 17, 30, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      padding: 12px 16px;
+    }
+    .header-inner { max-width: 1020px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .avatar {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(160deg, #1e3a8a, #0f172a);
+      border: 1.5px solid rgba(59, 158, 255, 0.65);
+      box-shadow: 0 3px 0 #070b14, 0 0 16px rgba(59, 158, 255, 0.3);
+      display: grid; place-items: center; font-weight: 900; font-size: 0.82rem; color: #dbeafe;
+    }
+    .avatar-lg { width: 48px; height: 48px; font-size: 0.98rem; border-radius: 14px; }
+    .header-title { font-size: 1.04rem; font-weight: 900; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .header-sub { font-size: 0.74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .container { max-width: 1020px; margin: 0 auto; padding: 14px 14px 48px; display: grid; gap: 14px; }
+
+    .card-3d {
+      background: linear-gradient(180deg, #131e33, #0d1524);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(147, 197, 253, 0.08);
+    }
+
+    /* Khung đăng nhập 3D nổi bật đỏ - xanh đen */
+    .auth-3d {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 14%, rgba(255, 59, 92, 0.24), transparent 52%),
+        radial-gradient(circle at 10% 90%, rgba(37, 99, 235, 0.24), transparent 55%),
+        linear-gradient(165deg, #211526, #10192c 58%, #0b111e);
+      border: 1.5px solid rgba(255, 59, 92, 0.62);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(239, 35, 60, 0.25),
+        inset 0 1px 0 rgba(255, 180, 194, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .auth-3d:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 18px 36px rgba(0, 0, 0, 0.7),
+        0 0 34px rgba(255, 59, 92, 0.34),
+        inset 0 1px 0 rgba(255, 180, 194, 0.28);
+    }
+    .auth-3d .input:focus {
+      border-color: var(--red-bright);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 0 0 3px rgba(255, 59, 92, 0.22);
+    }
+    .auth-badge {
+      background: rgba(239, 35, 60, 0.22);
+      color: #ff9eb0;
+      border: 1px solid rgba(255, 59, 92, 0.5);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+    }
+
     .stack { display: grid; gap: 12px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .input, textarea, select { width: 100%; background: #0c1018; border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 10px; color: var(--text); padding: 10px 12px; font-size: 0.92rem; outline: none; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 640px) { .grid-3 { grid-template-columns: 1fr; } }
+
+    .input, textarea, select {
+      width: 100%; background: #0a101c; border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 10px; color: var(--text); padding: 10px 12px; font-size: 0.92rem; outline: none;
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
     .input:focus, textarea:focus, select:focus { border-color: var(--cyan); }
-    .btn { border: none; border-radius: 10px; padding: 11px 14px; font-weight: 800; font-size: 0.9rem; cursor: pointer; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+
+    .btn {
+      border: none; border-radius: 10px; padding: 11px 14px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; color: #fff; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn:active:not(:disabled) { transform: translateY(2px); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
-    .btn-red { background: linear-gradient(180deg, var(--red), var(--red-2)); }
-    .btn-dark { background: #1c2230; color: #cbd5e1; border: 1px solid var(--line); }
-    .btn-blue { background: var(--blue); }
-    .btn-green { background: #16a34a; color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, #fbbf24, var(--gold)); color: #1c1300; }
+    .btn-sm { padding: 6px 11px; font-size: 0.78rem; border-radius: 8px; }
 
-    .stat-card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
-    .stat-label { font-size: 0.73rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .stat-num { font-size: 1.55rem; font-weight: 900; margin-top: 8px; }
-    .stat-num.green { color: #22c55e; } .stat-num.gold { color: #f59e0b; } .stat-num.cyan { color: #38bdf8; } .stat-num.blue { color: #60a5fa; }
-    .subtabs { display: flex; gap: 18px; border-bottom: 1px solid var(--line); padding: 0 4px; overflow-x: auto; }
-    .subtab { background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 800; font-size: 0.92rem; padding: 10px 2px; cursor: pointer; white-space: nowrap; }
-    .subtab.active { color: #fff; border-bottom-color: #3b82f6; }
-    .pack-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-    @media (max-width: 640px) { .pack-grid { grid-template-columns: 1fr; } }
-    .pack { background: #141924; border: 1.5px solid rgba(148, 163, 184, 0.16); border-radius: 14px; padding: 12px 10px; text-align: center; cursor: pointer; }
-    .pack.active { background: var(--blue-active); border-color: #3b82f6; }
-    .pack.locked { opacity: 0.72; border-style: dashed; }
-    .pack-title { font-weight: 800; font-size: 0.92rem; }
-    .pack-price { font-weight: 900; font-size: 1.05rem; color: #60a5fa; margin-top: 4px; }
+    .btn-red {
+      background: linear-gradient(180deg, #ff4766, var(--red));
+      box-shadow: 0 5px 0 var(--red-deep), 0 10px 22px rgba(239, 35, 60, 0.38);
+    }
+    .btn-red:active:not(:disabled) { box-shadow: 0 2px 0 var(--red-deep); }
+    .btn-dark { background: #17233a; color: #e2e8f0; border: 1px solid var(--line); box-shadow: 0 4px 0 #070c16; }
+    .btn-dark:active:not(:disabled) { box-shadow: 0 2px 0 #070c16; }
+    .btn-rose {
+      background: linear-gradient(180deg, #ff3b5c, #c81e3a);
+      box-shadow: 0 5px 0 var(--rose-deep), 0 10px 22px rgba(229, 57, 91, 0.35);
+    }
+    .btn-rose:active:not(:disabled) { box-shadow: 0 2px 0 var(--rose-deep); }
+    .btn-amber { background: var(--amber); color: #fff; box-shadow: 0 4px 0 var(--amber-deep); }
+    .btn-amber:active:not(:disabled) { box-shadow: 0 2px 0 var(--amber-deep); }
+    .btn-blue {
+      background: linear-gradient(180deg, #3b82f6, var(--blue));
+      box-shadow: 0 5px 0 #173a8a, 0 8px 18px rgba(37, 99, 235, 0.32);
+    }
+
+    .account-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .account-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .pills { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 3px; }
+    .pill { padding: 2px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; }
+    .pill-member { background: rgba(148, 163, 184, 0.14); color: #cbd5e1; }
+    .pill-ctv { background: rgba(230, 146, 20, 0.16); color: #fbbf24; border: 1px solid rgba(230, 146, 20, 0.35); }
+    .pill-admin { background: rgba(229, 57, 91, 0.18); color: #fda4af; border: 1px solid rgba(229, 57, 91, 0.4); }
+    .uid-text { font-size: 0.74rem; color: var(--muted); font-family: ui-monospace, monospace; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 560px; }
+
+    .stat-3d {
+      background: linear-gradient(180deg, #121d32, #0c1423);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 15px 16px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(147, 197, 253, 0.06);
+    }
+    .stat-lbl { font-size: 0.74rem; font-weight: 800; color: #cbd5e1; letter-spacing: 0.03em; text-transform: uppercase; }
+    .stat-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+    .stat-val { font-size: 1.55rem; font-weight: 900; }
+    .c-red { color: var(--red-bright); text-shadow: 0 0 14px rgba(255, 59, 92, 0.35); }
+    .c-amber { color: var(--amber); }
+    .c-rose { color: var(--rose); }
+    .c-cyan { color: var(--cyan); }
+
+    .subtabs { display: flex; gap: 22px; border-bottom: 1px solid var(--line); padding: 2px 4px 0; overflow-x: auto; }
+    .subtab { background: none; border: none; border-bottom: 3px solid transparent; color: #cbd5e1; font-weight: 800; font-size: 0.92rem; padding: 10px 2px; cursor: pointer; white-space: nowrap; }
+    .subtab.active { color: #fff; border-bottom-color: var(--cyan); }
+
+    .pack {
+      background: #121e34; border: 1.5px solid var(--line); border-radius: 14px;
+      padding: 14px 12px; text-align: center; cursor: pointer;
+      box-shadow: 0 5px 0 #070d18, 0 10px 18px rgba(0, 0, 0, 0.42);
+      transition: transform 0.14s ease, border-color 0.14s ease;
+    }
+    .pack:hover { transform: translateY(-2px); border-color: rgba(59, 158, 255, 0.45); }
+    .pack.active { background: #173059; border-color: var(--cyan); box-shadow: 0 5px 0 #0b1933; transform: translateY(-2px); }
+    .pack-title { font-weight: 900; font-size: 0.94rem; }
+    .pack-price { font-weight: 900; font-size: 1.15rem; color: var(--cyan); margin-top: 4px; }
     .pack-stock { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
-    .qty-box { display: grid; grid-template-columns: 54px 1fr 54px; gap: 10px; margin-top: 10px; }
-    .qty-btn { background: #1c2332; border: 1px solid var(--line); border-radius: 12px; color: #fff; font-size: 1.3rem; font-weight: 900; cursor: pointer; }
-    .qty-display { background: #0c1018; border: 1px solid var(--line); border-radius: 12px; display: grid; place-items: center; font-weight: 900; font-size: 1.05rem; }
-    .contact-note { background: rgba(37, 99, 235, 0.12); border: 1px solid rgba(59, 130, 246, 0.35); border-radius: 12px; padding: 12px 14px; font-size: 0.9rem; color: #dbeafe; line-height: 1.5; }
-    .warn-note { background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 12px; padding: 10px 12px; font-size: 0.85rem; color: #fde68a; }
-    .keys-wrap { display: none; gap: 8px; }
-    .keys-box { background: #080c13; border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.85rem; white-space: pre-wrap; user-select: all; }
-    .guest-badge { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.3); padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; }
-    .ctv-badge { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; margin-left: 6px; }
-    .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 11px; background: var(--card-2); border: 1px solid var(--line); margin-top: 8px; }
 
-    .adm-shell { background: #11151d; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 14px; padding: 16px; display: grid; gap: 14px; }
-    .adm-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    .adm-brand { display: flex; align-items: center; gap: 12px; }
-    .adm-icon { width: 40px; height: 40px; border-radius: 10px; background: #e11d48; display: grid; place-items: center; font-size: 1.15rem; font-weight: 900; }
-    .adm-badge { background: rgba(225, 29, 72, 0.22); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.45); padding: 2px 7px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; margin-left: 6px; }
-    .adm-sub { color: #8c96a8; font-size: 0.82rem; margin-top: 2px; }
-    .adm-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 820px) { .adm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .adm-stat { background: #141923; border-radius: 12px; padding: 14px 16px; border: 1px solid rgba(148, 163, 184, 0.14); }
-    .adm-stat.green { border-color: rgba(16, 185, 129, 0.45); }
-    .adm-stat.gold { border-color: rgba(245, 158, 11, 0.45); }
-    .adm-stat.cyan { border-color: rgba(56, 189, 248, 0.45); }
-    .adm-stat.blue { border-color: rgba(96, 165, 250, 0.45); }
-    .adm-stat-lbl { font-size: 0.72rem; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
-    .adm-stat-val { font-size: 1.45rem; font-weight: 900; margin-top: 8px; }
-    .adm-stat.green .adm-stat-val { color: #10b981; }
-    .adm-stat.gold .adm-stat-val { color: #f59e0b; }
-    .adm-stat.cyan .adm-stat-val { color: #38bdf8; }
-    .adm-stat.blue .adm-stat-val { color: #60a5fa; }
-    .adm-nav { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid rgba(148, 163, 184, 0.14); padding-bottom: 10px; }
-    .adm-nav-btn { background: #181e2a; color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.16); border-radius: 9px; padding: 8px 13px; font-size: 0.83rem; font-weight: 800; cursor: pointer; }
-    .adm-nav-btn.active { background: rgba(225, 29, 72, 0.18); border-color: #f43f5e; color: #fda4af; }
-    .adm-panel { background: #141923; border: 1px solid rgba(148, 163, 184, 0.14); border-radius: 12px; padding: 16px; display: grid; gap: 14px; }
-    .adm-form-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    @media (max-width: 760px) { .adm-form-3 { grid-template-columns: 1fr; } }
-    .field-lbl { font-size: 0.78rem; color: #94a3b8; margin-bottom: 6px; font-weight: 700; }
+    .qty-box { display: grid; grid-template-columns: 56px 1fr 56px; gap: 10px; }
+    .qty-btn { background: #17243c; border: 1px solid var(--line); border-radius: 11px; color: #fff; font-size: 1.35rem; font-weight: 900; cursor: pointer; box-shadow: 0 3px 0 #080d17; }
+    .qty-display { background: #0a101c; border: 1px solid var(--line); border-radius: 11px; display: grid; place-items: center; font-weight: 900; font-size: 1.08rem; }
+
+    .ctv-box-3d {
+      background: linear-gradient(180deg, #1b1d2c, #111827);
+      border: 1.5px solid rgba(230, 146, 20, 0.55);
+      border-radius: 16px; padding: 16px; display: grid; gap: 11px;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.48);
+    }
+    .ctv-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .ctv-stock-badge { background: rgba(230, 146, 20, 0.14); border: 1px solid rgba(230, 146, 20, 0.45); color: #fbbf24; padding: 4px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 800; }
+
+    .note-box { background: #10213d; border: 1px solid rgba(59, 158, 255, 0.28); border-radius: 11px; padding: 11px 13px; font-size: 0.88rem; color: #dbeafe; }
+    .keys-wrap { display: none; gap: 8px; }
+    .keys-box {
+      background: #090e18;
+      border: 1.5px solid rgba(255, 59, 92, 0.55);
+      box-shadow: 0 0 18px rgba(239, 35, 60, 0.15), inset 0 2px 6px rgba(0, 0, 0, 0.55);
+      border-radius: 11px; padding: 12px; font-family: ui-monospace, monospace; font-size: 0.84rem; white-space: pre-wrap; user-select: all;
+    }
+    .lb-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 10px; background: var(--card-2); border: 1px solid var(--line); margin-top: 8px; }
+
+    .adm-nav { display: flex; gap: 8px; flex-wrap: wrap; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .adm-nav-btn { background: #152138; color: #cbd5e1; border: 1px solid var(--line); border-radius: 8px; padding: 8px 13px; font-size: 0.83rem; font-weight: 800; cursor: pointer; }
+    .adm-nav-btn.active { background: rgba(229, 57, 91, 0.2); border-color: var(--rose); color: #fda4af; }
     table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
-    th, td { padding: 10px 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.12); text-align: left; white-space: nowrap; }
-    th { color: #8c96a8; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .role-pill { background: #1e2533; border: 1px solid rgba(148, 163, 184, 0.22); color: #e2e8f0; padding: 5px 10px; border-radius: 8px; font-size: 0.78rem; font-weight: 700; }
-    .toast { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); background: #141923; border: 1px solid #22c55e; color: #f8fafc; padding: 11px 16px; border-radius: 12px; font-weight: 800; font-size: 0.88rem; display: none; z-index: 99; box-shadow: 0 10px 30px rgba(0,0,0,0.45); }
+    th, td { padding: 10px 8px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+    th { color: var(--muted); font-size: 0.72rem; text-transform: uppercase; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+      background: #1b111d; border: 1.5px solid var(--red-bright); color: #ffe4e6;
+      padding: 11px 16px; border-radius: 11px; font-weight: 800; font-size: 0.88rem;
+      display: none; z-index: 99; box-shadow: 0 10px 26px rgba(0,0,0,0.6), 0 0 20px rgba(255, 59, 92, 0.32);
+    }
   </style>
 </head>
 <body>
   <header class="header">
     <div class="header-inner">
-      <div class="header-title">PHAN BẢO KHANG - Key Tự Động</div>
-      <div class="header-right">
-        <span id="headerAvatar" class="avatar" title="phanbaokhang">KH</span>
-        <div id="headerTag"><span class="guest-badge">@khach</span></div>
+      <div class="brand-wrap">
+        <span id="headerAvatar" class="avatar">KH</span>
+        <div style="min-width:0;">
+          <div class="header-title">PHAN BẢO KHANG - Hệ Thống Key Tự Động</div>
+          <div class="header-sub">BÁN-KEY-TỐT-UY-TÍN-CHẤT-LƯỢNG</div>
+        </div>
       </div>
+      <span id="headerBal" class="c-red" style="font-weight:900; font-size:0.9rem;">0đ</span>
     </div>
   </header>
 
   <main class="container">
     <div id="shopView" class="stack">
-      <section id="authCard" class="card stack">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
-          <div style="display:flex; align-items:center; gap:8px; font-weight:800;">
+      <section id="authCard" class="auth-3d stack">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div style="display:flex; align-items:center; gap:10px; font-weight:900;">
             <span id="authAvatar" class="avatar">KH</span>
-            <span>⚡ Đăng nhập / Đăng ký</span>
+            <span style="color:#fff; text-shadow:0 0 14px rgba(255,59,92,0.45);">⚡ Đăng nhập / Đăng ký 3D</span>
           </div>
-          <span class="guest-badge">@khach</span>
+          <span class="auth-badge">@khach</span>
         </div>
         <input id="authUser" class="input" placeholder="Tên tài khoản" autocomplete="username" oninput="syncAvatar()" />
         <input id="authPass" class="input" type="password" placeholder="Mật khẩu (>= 6 ký tự)" autocomplete="current-password" />
         <div class="grid-2">
           <button class="btn btn-blue" onclick="login()">Đăng nhập</button>
-          <button class="btn btn-green" onclick="registerUser()">Đăng ký</button>
+          <button class="btn btn-red" onclick="registerUser()">Đăng ký</button>
         </div>
-        <div class="contact-note">
-          <b>Thông tin nạp tài khoản (@khach):</b> Vui lòng liên hệ <b>Admin Bảo Khang</b> để nạp tiền và nhận tài khoản lấy key.
-        </div>
+        <div class="note-box">Vui lòng liên hệ <b>Admin Bảo Khang</b> để nạp tiền và nhận tài khoản lấy key.</div>
       </section>
 
-      <section id="sessionCard" class="card stack" style="display:none;">
-        <div style="display:flex; align-items:center; gap:10px;">
-          <span id="sessionAvatar" class="avatar avatar-lg">KH</span>
-          <div>Tài khoản: <b id="meUser"></b> <span id="meRolePill"></span></div>
+      <section id="sessionCard" class="card-3d" style="display:none;">
+        <div class="account-bar">
+          <div class="account-meta">
+            <span id="sessionAvatar" class="avatar avatar-lg">KH</span>
+            <div style="min-width:0;">
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <strong id="meUser" style="font-size:1.05rem;"></strong>
+                <div id="mePills" class="pills"></div>
+              </div>
+              <div id="meUid" class="uid-text">UID: pbk-v2</div>
+            </div>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-red btn-sm" onclick="toast('Liên hệ Admin Bảo Khang để nạp tiền')">= Nạp Tiền</button>
+            <button id="btnEnterAdmin" class="btn btn-rose btn-sm" style="display:none;" onclick="switchView('admin')">🛡️ Quản Trị</button>
+            <button class="btn btn-dark btn-sm" onclick="logout()">🚪 Đăng Xuất</button>
+          </div>
         </div>
-        <button id="btnEnterAdmin" class="btn btn-red" style="display:none;" onclick="switchView('admin')">🛡️ Vào Trang Quản Trị Admin</button>
-        <button class="btn btn-dark" onclick="logout()">🚪 Đăng Xuất</button>
       </section>
 
       <section class="grid-2">
-        <div class="stat-card">
-          <div class="stat-label">💰 SỐ DƯ KHẢ DỤNG</div>
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:8px;">
-            <span id="balVal" class="stat-num green" style="margin:0;">0đ</span>
+        <div class="stat-3d">
+          <div class="stat-lbl">💰 SỐ DƯ KHẢ DỤNG</div>
+          <div class="stat-row">
+            <span id="balVal" class="stat-val c-red">0đ</span>
             <button class="btn btn-dark btn-sm" onclick="toast('Liên hệ Admin Bảo Khang để nạp tiền')">+ Nạp</button>
           </div>
         </div>
-        <div class="stat-card"><div class="stat-label">🛍️ TỔNG TIỀN ĐÃ MUA</div><div id="spentVal" class="stat-num gold">0đ</div></div>
-        <div class="stat-card"><div class="stat-label">🔑 TỔNG KEY ĐÃ MUA</div><div id="keysBoughtVal" class="stat-num cyan">0</div></div>
-        <div class="stat-card"><div class="stat-label">💳 TỔNG TIỀN ĐÃ NẠP</div><div id="depVal" class="stat-num blue">0đ</div></div>
+        <div class="stat-3d">
+          <div class="stat-lbl">🛍️ TỔNG TIỀN ĐÃ MUA</div>
+          <div class="stat-row"><span id="spentVal" class="stat-val c-amber">0đ</span></div>
+        </div>
+        <div class="stat-3d">
+          <div class="stat-lbl">🔑 TỔNG KEY ĐÃ MUA</div>
+          <div class="stat-row"><span id="keysBoughtVal" class="stat-val c-rose">0</span></div>
+        </div>
+        <div class="stat-3d">
+          <div class="stat-lbl">💳 TỔNG TIỀN ĐÃ NẠP</div>
+          <div class="stat-row"><span id="depVal" class="stat-val c-cyan">0đ</span></div>
+        </div>
       </section>
 
       <div class="subtabs">
         <button class="subtab active" onclick="setShopTab('buy', this)">⚡ Mua Key Mới</button>
         <button class="subtab" onclick="setShopTab('mykeys', this)">💼 Danh Sách Key Của Tôi</button>
-        <button class="subtab" onclick="setShopTab('history', this)">📒 Biến Động Số Dư</button>
+        <button class="subtab" onclick="setShopTab('history', this)">🕒 Lịch Sử Biến Động</button>
         <button class="subtab" onclick="setShopTab('top', this)">🏆 Top Đua Tuần</button>
       </div>
 
-      <section id="shopTabBuy" class="card stack">
-        <strong style="font-size:1.05rem;">⚡ Mua Mã Key Tự Động - PHAN BẢO KHANG</strong>
-        <div class="field-lbl">1. Chọn Loại Key (tách kho riêng, không giảm sỉ):</div>
-        <div class="pack-grid">
-          <div class="pack active" data-type="guest" onclick="selectType('guest', this)">
-            <div class="pack-title">Key khách</div>
-            <div id="priceGuest" class="pack-price">800đ</div>
-            <div class="pack-stock">Còn: <span id="stockGuest">0</span> key</div>
+      <div id="shopTabBuy" class="stack">
+        <section class="card-3d stack">
+          <strong style="font-size:1.05rem;">⚡ Mua Mã Key Tự Động - PHAN BẢO KHANG</strong>
+          <div style="font-size:0.84rem; color:var(--muted);">1. Chọn Gói Key (tách kho riêng):</div>
+          <div class="grid-3">
+            <div class="pack active" data-type="guest" onclick="selectType('guest', this)">
+              <div class="pack-title">Key khách</div>
+              <div id="priceGuest" class="pack-price">800đ</div>
+              <div class="pack-stock">Còn: <span id="stockGuest">0</span> key</div>
+            </div>
+            <div class="pack" data-type="day1" onclick="selectType('day1', this)">
+              <div class="pack-title">Key 1 ngày</div>
+              <div id="priceDay1" class="pack-price">10.000đ</div>
+              <div class="pack-stock">Còn: <span id="stockDay1">0</span> key</div>
+            </div>
+            <div class="pack" data-type="ctv" onclick="selectType('ctv', this)">
+              <div class="pack-title">Key CTV</div>
+              <div id="priceCtv" class="pack-price" style="color:#fbbf24;">500đ</div>
+              <div class="pack-stock">Còn: <span id="stockCtv">0</span> key</div>
+            </div>
           </div>
-          <div id="packCtv" class="pack" data-type="ctv" onclick="selectType('ctv', this)">
-            <div class="pack-title">Key CTV <span id="ctvLockTag" class="guest-badge">Chỉ CTV</span></div>
-            <div id="priceCtv" class="pack-price">480đ</div>
-            <div class="pack-stock">Còn: <span id="stockCtv">0</span> key</div>
+
+          <div style="font-size:0.84rem; color:var(--muted);">2. Số Lượng Key Muốn Mua:</div>
+          <div class="qty-box">
+            <button class="qty-btn" onclick="stepQty(-1)">-</button>
+            <div id="qtyText" class="qty-display">1</div>
+            <button class="qty-btn" onclick="stepQty(1)">+</button>
           </div>
-          <div class="pack" data-type="day1" onclick="selectType('day1', this)">
-            <div class="pack-title">Key 1 ngày</div>
-            <div id="priceDay1" class="pack-price">10.000đ</div>
-            <div class="pack-stock">Còn: <span id="stockDay1">0</span> key</div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span style="color:var(--muted);">Thanh toán: <b id="typeLbl" style="color:#fff;">Key khách</b> x <span id="qtyLbl">1</span></span>
+            <strong id="payTotal" class="c-cyan" style="font-size:1.25rem;">800đ</strong>
           </div>
-        </div>
 
-        <div id="ctvWarn" class="warn-note" style="display:none;">
-          Tài khoản của bạn chưa được nâng CTV nên chưa thể mua <b>Key CTV (480đ)</b>. Liên hệ <b>Admin Bảo Khang</b> để nâng cấp.
-        </div>
+          <button id="btnBuy" class="btn btn-rose" onclick="buyKeys()">⚡ Mua Key Ngay</button>
 
-        <div class="field-lbl" style="margin-top:6px;">2. Số Lượng Key Muốn Mua:</div>
-        <div class="qty-box">
-          <button class="qty-btn" onclick="stepQty(-1)">-</button>
-          <div id="qtyText" class="qty-display">1</div>
-          <button class="qty-btn" onclick="stepQty(1)">+</button>
-        </div>
+          <div id="boughtWrap" class="keys-wrap">
+            <button class="btn btn-red btn-sm" onclick="copyAllKeys('bought')">Sao chép tất cả</button>
+            <div id="boughtOut" class="keys-box" style="display:block;"></div>
+          </div>
+        </section>
 
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px;">
-          <span style="color:var(--muted);">Thanh toán: <span id="typeLbl">Key khách</span> x <span id="qtyLbl">1</span></span>
-          <strong id="payTotal" style="color:#60a5fa; font-size:1.25rem;">800đ</strong>
-        </div>
+        <section class="ctv-box-3d">
+          <div class="ctv-top">
+            <strong style="color:#fbbf24; font-size:1.02rem;">★ Mua Key CTV (500đ/key)</strong>
+            <span class="ctv-stock-badge">Kho CTV: <span id="ctvStockBadge">0</span> key</span>
+          </div>
+          <div style="font-size:0.85rem; color:#cbd5e1;">
+            Chỉ tài khoản CTV mới mua được · Thành tiền: <b id="ctvTotalPreview" style="color:#fbbf24;">500đ</b>
+          </div>
+          <input id="ctvQtyInput" class="input" type="number" min="1" max="500" value="1" placeholder="Nhập số lượng key CTV muốn mua..." oninput="renderCtvPreview()" />
+          <button id="btnBuyCtv" class="btn btn-amber" onclick="buyCtvKeys()">Mua Key CTV (500đ/key)</button>
+        </section>
+      </div>
 
-        <button id="btnBuy" class="btn btn-red" onclick="buyKeys()">⚡ Mua Key Ngay</button>
-        <div class="contact-note">Vui lòng liên hệ <b>Admin Bảo Khang</b> để nạp tài khoản.</div>
-
-        <div id="boughtWrap" class="keys-wrap">
-          <button class="btn btn-green btn-sm" onclick="copyAllKeys('bought')">Sao chép tất cả</button>
-          <div id="boughtOut" class="keys-box" style="display:block;"></div>
-        </div>
-      </section>
-
-      <section id="shopTabMyKeys" class="card stack" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+      <section id="shopTabMyKeys" class="card-3d stack" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong>💼 Danh Sách Key Của Tôi</strong>
-          <button class="btn btn-green btn-sm" onclick="copyAllKeys('mine')">Sao chép tất cả</button>
+          <button class="btn btn-red btn-sm" onclick="copyAllKeys('mine')">Sao chép tất cả</button>
         </div>
         <div id="myKeysBox" class="keys-box" style="display:block;">Chưa có key.</div>
       </section>
 
-      <section id="shopTabHistory" class="card stack" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <strong>📒 Biến Động Số Dư Của Tôi</strong>
+      <section id="shopTabHistory" class="card-3d stack" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <strong>🕒 Lịch Sử Biến Động Số Dư</strong>
           <button class="btn btn-dark btn-sm" onclick="loadBalanceHistory()">Tải lại</button>
         </div>
         <div style="overflow:auto;">
@@ -228,7 +375,7 @@
         </div>
       </section>
 
-      <section id="shopTabTop" class="card stack" style="display:none;">
+      <section id="shopTabTop" class="card-3d stack" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <strong>🏆 Top Đua Tuần (Top 1 thưởng 2.000đ)</strong>
           <button class="btn btn-dark btn-sm" onclick="loadLeaderboard()">Tải lại</button>
@@ -239,84 +386,57 @@
       </section>
     </div>
 
-    <div id="adminView" class="adm-shell" style="display:none;">
-      <div class="adm-top">
-        <div class="adm-brand">
-          <div class="adm-icon">⚙</div>
-          <div>
-            <div style="font-weight:900; font-size:1.1rem;">Trang Quản Trị <span class="adm-badge">Admin</span></div>
-            <div class="adm-sub">Quản lý thành viên, CTV, số dư, lịch sử biến động &amp; kho key</div>
-          </div>
+    <div id="adminView" class="card-3d stack" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+        <div>
+          <strong style="font-size:1.08rem;">🛡️ Trang Quản Trị Admin</strong>
+          <div style="font-size:0.8rem; color:var(--muted);">Nâng CTV, cộng/trừ số dư, lịch sử biến động &amp; kho key</div>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-gold btn-sm" onclick="adminWeeklyReset()">🏆 Reset Tuần (+2k)</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-amber btn-sm" onclick="adminWeeklyReset()">🏆 Reset Tuần (+2k)</button>
           <button class="btn btn-dark btn-sm" onclick="switchView('shop')">← Về trang mua</button>
         </div>
       </div>
 
-      <div class="adm-stats">
-        <div class="adm-stat green"><div class="adm-stat-lbl">👥 THÀNH VIÊN</div><div id="admUsersCnt" class="adm-stat-val">0</div></div>
-        <div class="adm-stat gold"><div class="adm-stat-lbl">💰 DOANH THU BÁN KEY</div><div id="admRevenue" class="adm-stat-val">0 đ</div></div>
-        <div class="adm-stat cyan"><div class="adm-stat-lbl">🔑 TỔNG KEY ĐÃ BÁN</div><div id="admSold" class="adm-stat-val">0</div></div>
-        <div class="adm-stat blue"><div class="adm-stat-lbl">💳 TỔNG TIỀN ĐÃ NẠP</div><div id="admDeposited" class="adm-stat-val">0 đ</div></div>
+      <div class="grid-2">
+        <div class="stat-3d"><div class="stat-lbl">👥 Thành viên</div><div id="admUsersCnt" class="stat-val c-red">0</div></div>
+        <div class="stat-3d"><div class="stat-lbl">💰 Doanh thu</div><div id="admRevenue" class="stat-val c-amber">0 đ</div></div>
+        <div class="stat-3d"><div class="stat-lbl">🔑 Key đã bán</div><div id="admSold" class="stat-val c-rose">0</div></div>
+        <div class="stat-3d"><div class="stat-lbl">💳 Tổng nạp</div><div id="admDeposited" class="stat-val c-cyan">0 đ</div></div>
       </div>
 
       <div class="adm-nav">
-        <button class="adm-nav-btn active" onclick="setAdminTab('members', this)">👥 Thành Viên &amp; Số Dư</button>
-        <button class="adm-nav-btn" onclick="setAdminTab('tiers', this)">🏅 Bảng Giá</button>
-        <button class="adm-nav-btn" onclick="setAdminTab('stock', this)">⚙ Thêm Kho Key</button>
-        <button class="adm-nav-btn" onclick="setAdminTab('keys', this)">🔑 Kho Key</button>
+        <button class="adm-nav-btn active" onclick="setAdminTab('members', this)">👥 Thành Viên</button>
+        <button class="adm-nav-btn" onclick="setAdminTab('stock', this)">⚙ Kho Key</button>
       </div>
 
-      <section id="admTabMembers" class="adm-panel">
-        <div style="font-weight:900; color:#f59e0b; font-size:0.98rem;">💰 Cộng / Trừ Số Dư</div>
-        <div class="adm-form-3">
-          <div><div class="field-lbl">Tài khoản</div><input id="admTargetUser" class="input" placeholder="VD: khang" /></div>
-          <div><div class="field-lbl">Số tiền (âm để trừ)</div><input id="admAmount" class="input" type="number" placeholder="VD: 100000" /></div>
-          <div><div class="field-lbl">Ghi chú</div><input id="admNote" class="input" placeholder="VD: Nạp tay" /></div>
+      <section id="admTabMembers" class="stack">
+        <div class="grid-3">
+          <input id="admTargetUser" class="input" placeholder="Tài khoản" />
+          <input id="admAmount" class="input" type="number" placeholder="Số tiền (+/-)" />
+          <input id="admNote" class="input" placeholder="Ghi chú" />
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-green btn-sm" style="padding:9px 14px;" onclick="adminBalance(0)">✓ Xác Nhận</button>
-          <button class="btn btn-dark btn-sm" style="padding:9px 12px;" onclick="adminBalance(1)">+ Cộng</button>
-          <button class="btn btn-red btn-sm" style="padding:9px 12px;" onclick="adminBalance(-1)">- Trừ</button>
+          <button class="btn btn-red btn-sm" onclick="adminBalance(1)">+ Cộng</button>
+          <button class="btn btn-rose btn-sm" onclick="adminBalance(-1)">- Trừ</button>
+          <input id="admSearch" class="input" style="max-width:260px;" placeholder="Tìm tài khoản..." oninput="renderAdminMembers()" />
         </div>
-
-        <div>
-          <div class="field-lbl">Danh sách thành viên</div>
-          <input id="admSearch" class="input" placeholder="Tìm tài khoản..." oninput="renderAdminMembers()" />
-        </div>
-
         <div style="overflow:auto;">
           <table>
-            <thead>
-              <tr><th>TÀI KHOẢN</th><th>CẤP BẬC</th><th>SỐ DƯ</th><th>ĐÃ NẠP</th><th>ĐÃ MUA</th><th>KEY</th><th>THAO TÁC</th></tr>
-            </thead>
+            <thead><tr><th>TÀI KHOẢN</th><th>QUYỀN</th><th>SỐ DƯ</th><th>ĐÃ NẠP</th><th>ĐÃ MUA</th><th>THAO TÁC</th></tr></thead>
             <tbody id="admMembersBody"></tbody>
           </table>
         </div>
-
         <div id="admUserKeysBox" class="keys-box" style="display:none;"></div>
-
-        <div>
-          <div class="field-lbl">Lịch sử biến động số dư &amp; quyền gần đây</div>
-          <div style="overflow:auto;">
-            <table>
-              <thead><tr><th>THỜI GIAN</th><th>TÀI KHOẢN</th><th>SỐ TIỀN</th><th>GHI CHÚ</th><th>BỞI</th></tr></thead>
-              <tbody id="admLogsBody"></tbody>
-            </table>
-          </div>
+        <div style="overflow:auto;">
+          <table>
+            <thead><tr><th>THỜI GIAN</th><th>TÀI KHOẢN</th><th>SỐ TIỀN</th><th>GHI CHÚ</th></tr></thead>
+            <tbody id="admLogsBody"></tbody>
+          </table>
         </div>
       </section>
 
-      <section id="admTabTiers" class="adm-panel" style="display:none;">
-        <div style="font-weight:900;">🏅 Bảng Giá &amp; Phân Quyền</div>
-        <div class="contact-note">
-          Key khách: <b>800đ</b> · Key CTV: <b>480đ</b> (chỉ tài khoản đã nâng CTV / Admin mới mua được) · Key 1 ngày: <b>10.000đ</b> · Thưởng Top 1 đua tuần: <b>2.000đ</b>.
-        </div>
-      </section>
-
-      <section id="admTabStock" class="adm-panel" style="display:none;">
-        <div style="font-weight:900;">⚙ Thêm Key Vào Kho Riêng</div>
+      <section id="admTabStock" class="stack" style="display:none;">
         <select id="admStockType" class="input" onchange="adminLoadKeys()">
           <option value="guest">Key khách (guest)</option>
           <option value="ctv">Key CTV (ctv)</option>
@@ -324,23 +444,9 @@
         </select>
         <textarea id="admKeysText" class="input" rows="5" placeholder="Mỗi dòng 1 key"></textarea>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn btn-green btn-sm" onclick="adminAddKeys()">Thêm Key</button>
+          <button class="btn btn-red btn-sm" onclick="adminAddKeys()">Thêm Key</button>
           <button class="btn btn-dark btn-sm" onclick="adminLoadKeys()">Tải kho</button>
-          <button class="btn btn-red btn-sm" onclick="adminClearKeys()">Xóa kho loại này</button>
-        </div>
-      </section>
-
-      <section id="admTabKeys" class="adm-panel" style="display:none;">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div style="font-weight:900;">🔑 Danh Sách Key Tồn Kho</div>
-          <div style="display:flex; gap:8px;">
-            <select id="admViewType" class="input" style="width:auto;" onchange="adminLoadKeys()">
-              <option value="guest">guest</option>
-              <option value="ctv">ctv</option>
-              <option value="day1">day1</option>
-            </select>
-            <button class="btn btn-dark btn-sm" onclick="adminLoadKeys()">Làm mới</button>
-          </div>
+          <button class="btn btn-rose btn-sm" onclick="adminClearKeys()">Xóa kho loại này</button>
         </div>
         <div id="admKeysPreview" class="keys-box" style="display:block;">Đang tải...</div>
       </section>
@@ -358,7 +464,7 @@
     let token = localStorage.getItem(STORAGE_TOKEN_KEY) || "";
     let adminAuth = JSON.parse(localStorage.getItem(STORAGE_ADMIN_KEY) || "null");
     let me = null, selectedType = "guest", qty = 1, lbResetAt = 0;
-    let prices = { guest: 800, ctv: 480, day1: 10000 };
+    let prices = { guest: 800, ctv: 500, day1: 10000 };
     let stocks = { guest: 0, ctv: 0, day1: 0 };
     let admUsers = [], admLogs = [], lastBoughtKeys = [], myHistoryKeys = [];
 
@@ -368,12 +474,10 @@
       return clean.slice(0, 2).toUpperCase();
     }
     function syncAvatar() {
-      const typed = document.getElementById("authUser")?.value || "";
-      const activeName = me?.username || typed || "phanbaokhang";
-      const label = initials(activeName);
+      const label = initials(me?.username || document.getElementById("authUser")?.value || "phanbaokhang");
       ["headerAvatar", "authAvatar", "sessionAvatar"].forEach((id) => {
         const el = document.getElementById(id);
-        if (el) { el.textContent = label; el.title = activeName; }
+        if (el) el.textContent = label;
       });
     }
     function toast(msg) {
@@ -383,10 +487,7 @@
     }
     function fmt(n) { return `${Number(n || 0).toLocaleString("vi-VN")} đ`; }
     function fmtShop(n) { return `${Number(n || 0).toLocaleString("vi-VN")}đ`; }
-
-    function canBuyCtv() {
-      return !!(me && (me.is_ctv || me.role === "admin"));
-    }
+    function canBuyCtv() { return !!(me && (me.is_ctv || me.role === "admin")); }
 
     function copyAllKeys(mode) {
       const text = mode === "bought" ? lastBoughtKeys.join("\n") : myHistoryKeys.join("\n");
@@ -411,10 +512,8 @@
       document.querySelectorAll(".adm-nav-btn").forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("admTabMembers").style.display = tab === "members" ? "grid" : "none";
-      document.getElementById("admTabTiers").style.display = tab === "tiers" ? "grid" : "none";
       document.getElementById("admTabStock").style.display = tab === "stock" ? "grid" : "none";
-      document.getElementById("admTabKeys").style.display = tab === "keys" ? "grid" : "none";
-      if (tab === "keys" || tab === "stock") adminLoadKeys();
+      if (tab === "stock") adminLoadKeys();
     }
 
     function switchView(view) {
@@ -430,27 +529,22 @@
       if (el) el.classList.add("active");
       renderQty();
     }
-
     function stepQty(d) { qty = Math.max(1, Math.min(500, qty + d)); renderQty(); }
+
+    function renderCtvPreview() {
+      const n = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById("ctvQtyInput").value) || 1)));
+      document.getElementById("ctvTotalPreview").textContent = fmtShop(n * Number(prices.ctv || 500));
+      document.getElementById("btnBuyCtv").disabled = !canBuyCtv();
+    }
 
     function renderQty() {
       const unit = Number(prices[selectedType] || 800);
-      const ctvAllowed = canBuyCtv();
-      const packCtv = document.getElementById("packCtv");
-      const lockTag = document.getElementById("ctvLockTag");
-      const warn = document.getElementById("ctvWarn");
-      const btnBuy = document.getElementById("btnBuy");
-
-      packCtv.classList.toggle("locked", !ctvAllowed);
-      lockTag.textContent = ctvAllowed ? "Đã mở" : "Chỉ CTV";
-      const blocked = selectedType === "ctv" && !ctvAllowed;
-      warn.style.display = blocked ? "block" : "none";
-      btnBuy.disabled = blocked;
-
+      document.getElementById("btnBuy").disabled = selectedType === "ctv" && !canBuyCtv();
       document.getElementById("qtyText").textContent = qty;
       document.getElementById("qtyLbl").textContent = qty;
       document.getElementById("typeLbl").textContent = TYPE_LABELS[selectedType] || selectedType;
       document.getElementById("payTotal").textContent = fmtShop(qty * unit);
+      renderCtvPreview();
     }
 
     function renderMyHistory(user) {
@@ -460,37 +554,33 @@
     }
 
     function renderMe() {
-      const tag = document.getElementById("headerTag");
       syncAvatar();
       if (!me) {
-        tag.innerHTML = `<span class="guest-badge">@khach</span>`;
+        document.getElementById("headerBal").textContent = "0đ";
         document.getElementById("authCard").style.display = "grid";
         document.getElementById("sessionCard").style.display = "none";
         document.getElementById("balVal").textContent = "0đ";
         document.getElementById("spentVal").textContent = "0đ";
         document.getElementById("keysBoughtVal").textContent = "0";
         document.getElementById("depVal").textContent = "0đ";
-        document.getElementById("myHistoryBody").innerHTML = `<tr><td colspan="3" style="color:var(--muted);">Đăng nhập để xem lịch sử.</td></tr>`;
-        renderMyHistory(null);
-        renderQty();
-        return;
+        renderMyHistory(null); renderQty(); return;
       }
       document.getElementById("authCard").style.display = "none";
       document.getElementById("sessionCard").style.display = "grid";
       document.getElementById("meUser").textContent = me.username;
-      const roleBadges = [
-        me.role === "admin" ? `<span class="adm-badge">Admin</span>` : "",
-        me.is_ctv ? `<span class="ctv-badge">CTV</span>` : "",
+      document.getElementById("meUid").textContent = `UID: pbk-v2-${me.username}`;
+      document.getElementById("mePills").innerHTML = [
+        `<span class="pill pill-member">Thành viên</span>`,
+        me.is_ctv ? `<span class="pill pill-ctv">CTV</span>` : "",
+        me.role === "admin" ? `<span class="pill pill-admin">Admin</span>` : "",
       ].join("");
-      document.getElementById("meRolePill").innerHTML = roleBadges;
       document.getElementById("btnEnterAdmin").style.display = (me.role === "admin" && adminAuth) ? "inline-flex" : "none";
       document.getElementById("balVal").textContent = fmtShop(me.balance);
+      document.getElementById("headerBal").textContent = fmtShop(me.balance);
       document.getElementById("spentVal").textContent = fmtShop(me.total_spent);
       document.getElementById("keysBoughtVal").textContent = me.keys_bought || 0;
       document.getElementById("depVal").textContent = fmtShop(me.total_deposited);
-      tag.innerHTML = `<span style="color:#22c55e;font-weight:800;font-size:0.86rem;">${fmtShop(me.balance)}</span>`;
-      renderMyHistory(me);
-      renderQty();
+      renderMyHistory(me); renderQty();
     }
 
     async function api(path, opts = {}) {
@@ -511,13 +601,13 @@
       document.getElementById("priceDay1").textContent = fmtShop(prices.day1);
       document.getElementById("stockGuest").textContent = stocks.guest ?? 0;
       document.getElementById("stockCtv").textContent = stocks.ctv ?? 0;
+      document.getElementById("ctvStockBadge").textContent = stocks.ctv ?? 0;
       document.getElementById("stockDay1").textContent = stocks.day1 ?? 0;
+      document.getElementById("btnBuyCtv").textContent = `Mua Key CTV (${fmtShop(prices.ctv)}/key)`;
       renderQty();
     }
 
-    async function loadStock() {
-      try { applyStockData(await api("/api/stock")); } catch (_) {}
-    }
+    async function loadStock() { try { applyStockData(await api("/api/stock")); } catch (_) {} }
 
     async function loadBalanceHistory() {
       if (!token) return;
@@ -525,13 +615,7 @@
         const d = await api("/api/balance-history");
         const rows = d.history || [];
         document.getElementById("myHistoryBody").innerHTML = rows.length
-          ? rows.map((r) => `
-              <tr>
-                <td>${r.time}</td>
-                <td style="color:${Number(r.amount) >= 0 ? "#22c55e" : "#f87171"};font-weight:800;">${Number(r.amount) >= 0 ? "+" : ""}${fmtShop(r.amount)}</td>
-                <td>${r.note || ""}</td>
-              </tr>
-            `).join("")
+          ? rows.map((r) => `<tr><td>${r.time}</td><td style="color:${Number(r.amount)>=0?"#ff3b5c":"#e5395b"};font-weight:800;">${Number(r.amount)>=0?"+":""}${fmtShop(r.amount)}</td><td>${r.note||""}</td></tr>`).join("")
           : `<tr><td colspan="3" style="color:var(--muted);">Chưa có biến động số dư.</td></tr>`;
       } catch (e) { toast(e.message); }
     }
@@ -553,7 +637,7 @@
         lbResetAt = Number(d.resetAt || 0); renderTimer();
         const list = d.leaderboard || [];
         document.getElementById("lbRows").innerHTML = list.length
-          ? list.map((x, i) => `<div class="lb-row"><span>#${i + 1} <b>${x.username}</b></span><b style="color:#38bdf8;">${fmtShop(x.total)}</b></div>`).join("")
+          ? list.map((x, i) => `<div class="lb-row"><span>#${i+1} <b>${x.username}</b></span><b class="c-cyan">${fmtShop(x.total)}</b></div>`).join("")
           : `<div style="color:var(--muted);margin-top:8px;">Chưa có dữ liệu tuần này.</div>`;
         const prev = d.prevWeek?.top1;
         document.getElementById("prevTop").textContent = prev ? `Tuần trước (${d.prevWeek.cycleId}): Top 1 ${prev} (+${fmtShop(d.prevWeek.reward || 2000)})` : "";
@@ -590,25 +674,28 @@
     function logout() {
       token = ""; adminAuth = null; me = null;
       localStorage.removeItem(STORAGE_TOKEN_KEY); localStorage.removeItem(STORAGE_ADMIN_KEY);
-      document.getElementById("authUser").value = "";
-      document.getElementById("authPass").value = "";
       switchView("shop"); renderMe();
     }
 
-    async function buyKeys() {
+    async function executeBuy(keyType, quantity) {
       if (!me) return toast("Vui lòng đăng nhập");
-      if (selectedType === "ctv" && !canBuyCtv()) return toast("Chỉ tài khoản CTV mới mua được Key CTV");
+      if (keyType === "ctv" && !canBuyCtv()) return toast("Chỉ tài khoản CTV mới mua được Key CTV");
       try {
         const requestId = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-        const d = await api("/api/buy", { method: "POST", body: JSON.stringify({ quantity: qty, keyType: selectedType, requestId }) });
-        me.balance = d.balance; me.total_spent = d.total_spent;
-        me.keys_bought = d.keys_bought; me.key_history = d.key_history;
+        const d = await api("/api/buy", { method: "POST", body: JSON.stringify({ quantity, keyType, requestId }) });
+        me.balance = d.balance; me.total_spent = d.total_spent; me.keys_bought = d.keys_bought; me.key_history = d.key_history;
         lastBoughtKeys = d.keys || [];
         document.getElementById("boughtWrap").style.display = "grid";
         document.getElementById("boughtOut").textContent = lastBoughtKeys.join("\n");
         applyStockData(d); renderMe(); loadLeaderboard(); loadBalanceHistory();
         toast("Mua key thành công");
       } catch (e) { toast(e.message); }
+    }
+
+    function buyKeys() { executeBuy(selectedType, qty); }
+    function buyCtvKeys() {
+      const n = Math.max(1, Math.min(500, Math.floor(Number(document.getElementById("ctvQtyInput").value) || 1)));
+      executeBuy("ctv", n);
     }
 
     async function refreshAdmin() {
@@ -624,131 +711,88 @@
       } catch (e) { toast(e.message); }
     }
 
+    function renderAdminMembers() {
+      const q = (document.getElementById("admSearch").value || "").trim().toLowerCase();
+      const rows = admUsers.filter((u) => !q || u.username.toLowerCase().includes(q));
+      document.getElementById("admMembersBody").innerHTML = rows.map((u) => {
+        const role = u.role === "admin" ? `<span class="pill pill-admin">Admin</span>` : `<span class="pill pill-member">Member</span>`;
+        const ctv = u.is_ctv ? `<span class="pill pill-ctv">CTV</span>` : "";
+        const btns = u.role === "admin" ? "" : `
+          <button class="btn btn-dark btn-sm" onclick="document.getElementById('admTargetUser').value='${u.username}'">Nạp</button>
+          <button class="btn btn-amber btn-sm" onclick="adminToggleCtv('${u.username}', ${!u.is_ctv})">${u.is_ctv ? "Hủy CTV" : "Nâng CTV"}</button>
+          <button class="btn btn-dark btn-sm" onclick="showUserKeys('${u.username}')">Key</button>
+          <button class="btn btn-dark btn-sm" onclick="adminToggleLock('${u.username}')">${u.locked ? "Mở" : "Khóa"}</button>
+        `;
+        return `<tr><td><b>${u.username}</b></td><td>${role} ${ctv}</td><td class="c-red" style="font-weight:800;">${fmt(u.balance)}</td><td>${fmt(u.total_deposited)}</td><td>${fmt(u.total_spent)}</td><td style="display:flex;gap:6px;">${btns}</td></tr>`;
+      }).join("");
+    }
+
     function showUserKeys(username) {
       const u = admUsers.find((x) => x.username === username);
       const keys = (u?.key_history || []).flatMap((h) => h.keys || []);
       const box = document.getElementById("admUserKeysBox");
       box.style.display = "block";
-      box.textContent = keys.length ? `Key của ${username} (MK: ${u.password || ""}):\n` + keys.join("\n") : `${username} (MK: ${u?.password || ""}) chưa mua key.`;
-    }
-
-    function renderAdminMembers() {
-      const q = (document.getElementById("admSearch").value || "").trim().toLowerCase();
-      const rows = admUsers.filter((u) => !q || u.username.toLowerCase().includes(q));
-      document.getElementById("admMembersBody").innerHTML = rows.map((u) => {
-        const roleTxt = u.role === "admin" ? "Admin" : "Thành Viên";
-        const ctvBadge = u.is_ctv ? `<span class="ctv-badge">CTV</span>` : "";
-        const btns = u.role === "admin" ? "" : `
-          <button class="btn btn-dark btn-sm" onclick="fillAdjust('${u.username}')">Nạp</button>
-          <button class="btn btn-blue btn-sm" onclick="adminToggleCtv('${u.username}', ${!u.is_ctv})">${u.is_ctv ? "Hủy CTV" : "Nâng CTV"}</button>
-          <button class="btn btn-dark btn-sm" onclick="showUserKeys('${u.username}')">Key</button>
-          <button class="btn btn-dark btn-sm" onclick="adminResetPass('${u.username}')">Đặt lại MK</button>
-          <button class="btn btn-dark btn-sm" onclick="adminToggleLock('${u.username}')">${u.locked ? "Mở" : "Khóa"}</button>
-        `;
-        return `<tr>
-          <td><b>${u.username}</b>${ctvBadge}</td>
-          <td><span class="role-pill">${roleTxt}</span></td>
-          <td style="color:#10b981;font-weight:800;">${fmt(u.balance)}</td>
-          <td>${fmt(u.total_deposited)}</td>
-          <td>${fmt(u.total_spent)}</td>
-          <td>${u.keys_bought || 0}</td>
-          <td style="display:flex;gap:6px;">${btns}</td>
-        </tr>`;
-      }).join("");
-    }
-
-    function fillAdjust(username) { document.getElementById("admTargetUser").value = username; document.getElementById("admAmount").focus(); }
-
-    async function adminToggleCtv(username, isCtv) {
-      try {
-        const d = await api("/api/admin/ctv", { method: "POST", body: JSON.stringify({ username, is_ctv: isCtv }) });
-        toast(d.is_ctv ? `Đã nâng CTV cho ${username}` : `Đã hủy quyền CTV của ${username}`);
-        refreshAdmin();
-      } catch (e) { toast(e.message); }
+      box.textContent = keys.length ? `Key của ${username} (MK: ${u.password || ""}):\n` + keys.join("\n") : `${username} chưa mua key.`;
     }
 
     function renderAdminLogs() {
       document.getElementById("admLogsBody").innerHTML = admLogs.slice(0, 40).map((l) => `
-        <tr>
-          <td>${l.time}</td>
-          <td>${l.username}</td>
-          <td style="color:${Number(l.amount) >= 0 ? "#10b981" : "#f87171"};font-weight:800;">${Number(l.amount) >= 0 ? "+" : ""}${fmt(l.amount)}</td>
-          <td>${l.note || ""}</td>
-          <td>${l.by || "admin"}</td>
-        </tr>
+        <tr><td>${l.time}</td><td>${l.username}</td><td style="color:${Number(l.amount)>=0?"#ff3b5c":"#e5395b"};font-weight:800;">${Number(l.amount)>=0?"+":""}${fmt(l.amount)}</td><td>${l.note||""}</td></tr>
       `).join("");
     }
 
-    async function adminBalance(mode = 0) {
+    async function adminToggleCtv(username, isCtv) {
+      try { await api("/api/admin/ctv", { method: "POST", body: JSON.stringify({ username, is_ctv: isCtv }) }); toast(isCtv ? `Đã nâng CTV ${username}` : `Đã hủy CTV ${username}`); refreshAdmin(); } catch (e) { toast(e.message); }
+    }
+
+    async function adminBalance(sign) {
       try {
         const username = document.getElementById("admTargetUser").value.trim();
         let amount = Number(document.getElementById("admAmount").value);
-        if (!Number.isFinite(amount) || amount === 0) return toast("Nhập số tiền hợp lệ");
-        if (mode === 1) amount = Math.abs(amount);
-        if (mode === -1) amount = -Math.abs(amount);
+        if (!username || !Number.isFinite(amount) || amount === 0) return toast("Nhập tài khoản và số tiền");
+        amount = sign > 0 ? Math.abs(amount) : -Math.abs(amount);
         const note = document.getElementById("admNote").value.trim();
-        const d = await api("/api/admin/balance", { method: "POST", body: JSON.stringify({ username, amount, note }) });
-        toast(`Đã cập nhật số dư ${username}: ${fmt(d.balance)}`); refreshAdmin();
+        await api("/api/admin/balance", { method: "POST", body: JSON.stringify({ username, amount, note }) });
+        toast("Đã cập nhật số dư"); refreshAdmin();
       } catch (e) { toast(e.message); }
     }
 
     async function adminWeeklyReset() {
-      if (!confirm("Chốt Top 1 (+2.000đ) và reset bảng xếp hạng tuần?")) return;
-      try {
-        const d = await api("/api/admin/weekly-reset", { method: "POST", body: "{}" });
-        toast(d.top1 ? `Đã reset tuần · Top 1 ${d.top1} +2.000đ` : "Đã reset tuần");
-        refreshAdmin(); loadLeaderboard();
-      } catch (e) { toast(e.message); }
-    }
-
-    async function adminResetPass(username) {
-      const password = prompt(`Mật khẩu mới cho ${username} (>= 6 ký tự):`);
-      if (!password) return;
-      try { await api("/api/admin/password", { method: "POST", body: JSON.stringify({ username, password }) }); toast(`Đã đổi mật khẩu ${username}`); refreshAdmin(); } catch (e) { toast(e.message); }
+      if (!confirm("Chốt Top 1 (+2.000đ) và reset tuần?")) return;
+      try { const d = await api("/api/admin/weekly-reset", { method: "POST", body: "{}" }); toast(d.top1 ? `Top 1 ${d.top1} +2.000đ` : "Đã reset"); refreshAdmin(); loadLeaderboard(); } catch (e) { toast(e.message); }
     }
 
     async function adminToggleLock(username) {
       try { const d = await api("/api/admin/lock", { method: "POST", body: JSON.stringify({ username }) }); toast(d.locked ? `Đã khóa ${username}` : `Đã mở ${username}`); refreshAdmin(); } catch (e) { toast(e.message); }
     }
 
-    function activeStockType() {
-      const isStockTab = document.getElementById("admTabStock").style.display !== "none";
-      const el = document.getElementById(isStockTab ? "admStockType" : "admViewType");
-      return el?.value || "guest";
-    }
-
     async function adminLoadKeys() {
-      const keyType = activeStockType();
-      document.getElementById("admStockType").value = keyType;
-      document.getElementById("admViewType").value = keyType;
+      const keyType = document.getElementById("admStockType").value;
       try {
         const d = await api(`/api/admin/keys?type=${encodeURIComponent(keyType)}`);
-        const keys = d.keys || [];
         if (d.stocks) applyStockData({ stocks: d.stocks });
-        document.getElementById("admKeysPreview").textContent = keys.length ? keys.join("\n") : `Kho ${keyType} đang trống.`;
+        document.getElementById("admKeysPreview").textContent = (d.keys || []).length ? d.keys.join("\n") : `Kho ${keyType} đang trống.`;
       } catch (e) { toast(e.message); }
     }
 
     async function adminAddKeys() {
       const keyType = document.getElementById("admStockType").value;
+      const keys = document.getElementById("admKeysText").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
       try {
-        const keys = document.getElementById("admKeysText").value.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
         const d = await api("/api/admin/keys", { method: "POST", body: JSON.stringify({ keyType, keys }) });
         document.getElementById("admKeysText").value = "";
         if (d.stocks) applyStockData({ stocks: d.stocks });
-        toast(`Đã thêm ${d.added} key vào ${keyType} (tổng ${d.total})`);
-        adminLoadKeys();
+        toast(`Đã thêm ${d.added} key vào ${keyType}`); adminLoadKeys();
       } catch (e) { toast(e.message); }
     }
 
     async function adminClearKeys() {
       const keyType = document.getElementById("admStockType").value;
-      if (!confirm(`Xóa toàn bộ key kho ${keyType}?`)) return;
+      if (!confirm(`Xóa toàn bộ kho ${keyType}?`)) return;
       try {
         const d = await api("/api/admin/keys/delete", { method: "POST", body: JSON.stringify({ keyType, clearAll: true }) });
         if (d.stocks) applyStockData({ stocks: d.stocks });
-        toast(`Đã xóa kho ${keyType}`);
-        adminLoadKeys();
+        toast(`Đã xóa kho ${keyType}`); adminLoadKeys();
       } catch (e) { toast(e.message); }
     }
 
